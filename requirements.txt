@@ -1,0 +1,10 @@
+flask>=3.0
+requests>=2.31
+beautifulsoup4>=4.12
+python-dotenv>=1.0
+
+# OPSIONAL (tidak wajib — mode manual tetap jalan penuh tanpa ini):
+# playwright komunitas untuk Termux (EKSPERIMENTAL, bukan Playwright resmi):
+#   amv-playwright  (lihat docs/INSTALL-TERMUX.md)
+# selenium (opsional, butuh chromedriver):
+#   selenium>=4.15

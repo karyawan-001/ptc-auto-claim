@@ -1,0 +1,11 @@
+# Rahasia dan data lokal — JANGAN PERNAH di-commit ke GitHub.
+.env
+*.db
+*.db-journal
+logs/*.log
+__pycache__/
+*.pyc
+venv/
+*.csv
+!adapters/sample_tasks.html
+.DS_Store
