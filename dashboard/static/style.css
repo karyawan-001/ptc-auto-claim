@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #12141a; color: #e8e8e8; }
+header { background: #1d2230; padding: 12px 16px; }
+header h1 { margin: 0 0 8px; font-size: 20px; }
+nav a { color: #8ec5ff; margin-right: 14px; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+main { padding: 16px; max-width: 960px; margin: 0 auto; }
+footer { text-align: center; color: #888; padding: 16px; font-size: 13px; }
+h2 { border-bottom: 1px solid #333; padding-bottom: 6px; }
+.cards { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0; }
+.card { background: #1d2230; border: 1px solid #333; border-radius: 8px; padding: 12px 16px; flex: 1 1 160px; }
+.card h3 { margin: 0 0 6px; font-size: 14px; color: #aaa; }
+.card .big { font-size: 22px; font-weight: bold; margin: 4px 0; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+th, td { border: 1px solid #333; padding: 8px; text-align: left; }
+th { background: #1d2230; }
+button, input[type="submit"] { background: #2f6fed; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; margin: 2px; }
+button:hover { background: #4a86ff; }
+.controls { margin: 16px 0; }
+.alert-captcha { background: #5a1f1f; color: #ffd7d7; padding: 12px 16px; font-weight: bold; }
+.error { color: #ff8080; }
+.login-box { max-width: 360px; margin: 80px auto; background: #1d2230; padding: 24px; border-radius: 10px; }
+.login-box input { width: 100%; padding: 10px; margin: 8px 0; border-radius: 6px; border: 1px solid #444; background: #12141a; color: #fff; }
+pre { background: #0c0e12; padding: 12px; overflow-x: auto; font-size: 12px; }
+a { color: #8ec5ff; }
