@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<h2>Pengaturan &amp; Status Website</h2>
+<p>Pengaturan diubah lewat file <code>.env</code> di Termux, bukan dari dashboard — supaya tidak ada yang berubah tanpa sengaja.</p>
+<table>
+  <tbody>
+    <tr><th>Mode</th><td>{{ config.MODE }}</td></tr>
+    <tr><th>Browser Mode</th><td>{{ config.BROWSER_MODE }}</td></tr>
+    <tr><th>Prioritas</th><td>{{ config.PRIORITY_MODE }}</td></tr>
+    <tr><th>Batas Tugas / Hari</th><td>{{ config.TASK_LIMIT_PER_DAY }}</td></tr>
+    <tr><th>Jeda Scan</th><td>{{ config.SCAN_DELAY_SECONDS }} detik</td></tr>
+    <tr><th>FaucetPay Username</th><td>{{ config.FAUCETPAY_USERNAME }}</td></tr>
+    <tr><th>API FaucetPay</th><td>{{ "Aktif (owner)" if config.FAUCETPAY_API_KEY else "Nonaktif" }}</td></tr>
+    <tr><th>Allowlist Klaim Otomatis</th><td>{{ config.ALLOWLIST_SITES | join(", ") or "(kosong — klaim manual saja)" }}</td></tr>
+    <tr><th>Dashboard</th><td>http://{{ config.DASHBOARD_HOST }}:{{ config.DASHBOARD_PORT }}</td></tr>
+  </tbody>
+</table>
+
+<h3>Website Status</h3>
+<table>
+  <thead><tr><th>Nama</th><th>Domain</th><th>Adapter</th><th>Auto-claim</th><th>Status</th><th>Terakhir Dicek</th></tr></thead>
+  <tbody>
+  {% for s in sites %}
+    <tr><td>{{ s.nama }}</td><td>{{ s.domain }}</td><td>{{ s.adapter }}</td>
+    <td>{{ "Ya" if s.allowlist_auto else "Tidak" }}</td><td>{{ s.status }}</td><td>{{ s.terakhir_dicek or '—' }}</td></tr>
+  {% else %}
+    <tr><td colspan="6">Belum ada situs terdaftar.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p><small>Tambah situs lewat <code>python main.py</code> / modul db, atau buat adapter baru (lihat docs/ADAPTER-GUIDE.md).</small></p>
+{% endblock %}

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login — PTC Auto Claim</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="login-box">
+  <h1>🪙 PTC Auto Claim Assistant</h1>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form method="post">
+    <label>Password Dashboard
+      <input type="password" name="password" required autofocus>
+    </label>
+    <button type="submit">Masuk</button>
+  </form>
+  <p><small>Password diatur di file .env (DASHBOARD_PASSWORD).</small></p>
+</main>
+</body>
+</html>

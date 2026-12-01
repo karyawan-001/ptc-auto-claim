@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Rewards{% endblock %}
+{% block content %}
+<h2>Reward Tracker — FaucetPay: {{ username }}</h2>
+<div class="cards">
+  <div class="card"><h3>Klaim Terkonfirmasi</h3>
+    {% if data.total_klaim_terkonfirmasi %}
+      {% for m, v in data.total_klaim_terkonfirmasi.items() %}<p class="big">{{ "%.6f"|format(v) }} {{ m }}</p>{% endfor %}
+    {% else %}<p class="big">0</p><p><small>Belum ada data.</small></p>{% endif %}
+  </div>
+  <div class="card"><h3>Pembayaran Terkonfirmasi</h3>
+    {% if data.total_pembayaran_terkonfirmasi %}
+      {% for m, v in data.total_pembayaran_terkonfirmasi.items() %}<p class="big">{{ "%.6f"|format(v) }} {{ m }}</p>{% endfor %}
+    {% else %}<p class="big">0</p><p><small>Belum ada data.</small></p>{% endif %}
+  </div>
+  <div class="card"><h3>Per Situs</h3>
+    {% for s, v in data.total_per_situs.items() %}<p>{{ s }}: {{ "%.6f"|format(v) }}</p>
+    {% else %}<p>Belum ada data.</p>{% endfor %}
+  </div>
+</div>
+
+<h3>Impor Riwayat FaucetPay (CSV)</h3>
+<p>Ekspor riwayat dari FaucetPay, lalu unggah file CSV-nya di sini. Kolom: tanggal, sumber, jumlah, mata_uang, status.</p>
+<form id="csv-form" enctype="multipart/form-data">
+  <input type="file" name="file" accept=".csv" required>
+  <button type="submit">Impor CSV</button>
+</form>
+<p id="api-msg"></p>
+
+<h3>Pembayaran Belum Dibayar (Pending)</h3>
+<table>
+  <thead><tr><th>Sumber</th><th>Jumlah</th><th>Tanggal</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for p in belum_dibayar %}
+    <tr><td>{{ p.sumber }}</td><td>{{ p.jumlah }} {{ p.mata_uang }}</td><td>{{ p.tanggal }}</td><td>{{ p.status }}</td></tr>
+  {% else %}
+    <tr><td colspan="4">Tidak ada pembayaran pending.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<h3>Semua Pembayaran</h3>
+<table>
+  <thead><tr><th>Sumber</th><th>Jumlah</th><th>Tanggal</th><th>Status</th><th>Catatan</th></tr></thead>
+  <tbody>
+  {% for p in pembayaran %}
+    <tr><td>{{ p.sumber }}</td><td>{{ p.jumlah }} {{ p.mata_uang }}</td><td>{{ p.tanggal }}</td><td>{{ p.status }}</td><td>{{ p.catatan or '' }}</td></tr>
+  {% else %}
+    <tr><td colspan="5">Belum ada pembayaran tercatat.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

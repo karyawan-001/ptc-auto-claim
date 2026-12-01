@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2>Dashboard</h2>
+<p>Status otomatisasi: <strong>{{ "BERJALAN" if status.berjalan else "BERHENTI" }}</strong> |
+Mode: <strong>{{ config.MODE }}</strong> | Browser: <strong>{{ config.BROWSER_MODE }}</strong> |
+Prioritas: <strong>{{ config.PRIORITY_MODE }}</strong> |
+FaucetPay: <strong>{{ config.FAUCETPAY_USERNAME }}</strong></p>
+
+<div class="cards">
+  <div class="card"><h3>Tugas Ditemukan</h3><p class="big">{{ data.tugas_ditemukan }}</p></div>
+  <div class="card"><h3>Tugas Selesai</h3><p class="big">{{ data.tugas_selesai }}</p></div>
+  <div class="card"><h3>Tugas Diklaim</h3><p class="big">{{ data.tugas_diklaim }}</p></div>
+  <div class="card"><h3>Reward Terkonfirmasi</h3>
+    {% if data.total_klaim_terkonfirmasi %}
+      {% for m, v in data.total_klaim_terkonfirmasi.items() %}<p class="big">{{ "%.6f"|format(v) }} {{ m }}</p>{% endfor %}
+    {% else %}<p class="big">0</p><p><small>Belum ada data.</small></p>{% endif %}
+  </div>
+  <div class="card"><h3>Rata-rata / Tugas</h3>
+    {% if data.rata_rata_per_tugas %}
+      {% for m, v in data.rata_rata_per_tugas.items() %}<p>{{ "%.6f"|format(v) }} {{ m }}</p>{% endfor %}
+    {% else %}<p>Belum ada data.</p>{% endif %}
+  </div>
+  <div class="card"><h3>Estimasi Penghasilan</h3>
+    {% if estimasi %}
+      {% for m, v in estimasi.items() %}<p>{{ "%.6f"|format(v) }} {{ m }}</p>{% endfor %}
+    {% else %}<p>Belum dapat dihitung.</p>{% endif %}
+    <p><small>{{ catatan_estimasi }}</small></p>
+  </div>
+</div>
+
+<div class="controls">
+  <button onclick="apiPost('/api/scan')">🔍 TASK SCANNER</button>
+  <button onclick="apiPost('/api/start')">▶ START AUTO TASK</button>
+  <button onclick="apiPost('/api/stop')">⏹ STOP AUTO TASK</button>
+  <button onclick="apiPost('/api/pause')">⏸ PAUSE</button>
+  <button onclick="apiPost('/api/resume')">▶ RESUME</button>
+</div>
+<p id="timer-box">Timer: <span id="timer">—</span></p>
+<p id="api-msg"></p>
+
+<h3>Log Terakhir</h3>
+<pre>{% for baris in log_terakhir %}{{ baris }}
+{% endfor %}</pre>
+{% endblock %}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PTC Auto Claim — {% block title %}Dashboard{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>🪙 PTC Auto Claim Assistant</h1>
+  <nav>
+    <a href="{{ url_for('index') }}">Dashboard</a>
+    <a href="{{ url_for('tasks') }}">Tasks</a>
+    <a href="{{ url_for('history') }}">History</a>
+    <a href="{{ url_for('rewards') }}">Rewards</a>
+    <a href="{{ url_for('settings') }}">Settings</a>
+    <a href="{{ url_for('logout') }}">Logout</a>
+  </nav>
+</header>
+{% if ada_captcha %}
+<div class="alert-captcha">⚠️ CAPTCHA TERDETEKSI — otomatisasi dihentikan. Selesaikan verifikasi secara manual di situs, lalu tekan "CAPTCHA Selesai" pada tugas terkait.</div>
+{% endif %}
+<main>
+{% block content %}{% endblock %}
+</main>
+<footer><small>Mode semi-otomatis: scanner + timer + klaim manual. Patuhi ToS tiap situs PTC. Penghasilan tidak dijamin.</small></footer>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

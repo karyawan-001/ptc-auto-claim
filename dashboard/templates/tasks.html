@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Tasks{% endblock %}
+{% block content %}
+<h2>Daftar Tugas</h2>
+<p>Filter:
+  <a href="{{ url_for('tasks') }}">Semua</a> |
+  <a href="{{ url_for('tasks', status='baru') }}">Baru</a> |
+  <a href="{{ url_for('tasks', status='dikerjakan') }}">Dikerjakan</a> |
+  <a href="{{ url_for('tasks', status='selesai') }}">Selesai</a> |
+  <a href="{{ url_for('tasks', status='diklaim') }}">Diklaim</a> |
+  <a href="{{ url_for('tasks', status='captcha') }}">CAPTCHA</a>
+</p>
+<table>
+  <thead><tr><th>ID</th><th>Iklan</th><th>Situs</th><th>Reward</th><th>Durasi</th><th>Status</th><th>Aksi</th></tr></thead>
+  <tbody>
+  {% for t in daftar %}
+    <tr>
+      <td>{{ t.id }}</td>
+      <td>{{ t.nama_iklan }}</td>
+      <td>{{ t.site_nama }}</td>
+      <td>{{ t.reward }} {{ t.mata_uang }}</td>
+      <td>{{ t.durasi_detik }} dtk</td>
+      <td>{{ t.status }}</td>
+      <td>
+        {% if t.status == 'selesai' %}
+          <button onclick="klaimManual({{ t.id }})">MANUAL CLAIM</button>
+        {% elif t.status == 'captcha' %}
+          <button onclick="captchaSelesai({{ t.id }})">CAPTCHA Selesai</button>
+        {% endif %}
+        {% if t.url %}<a href="{{ t.url }}" target="_blank" rel="noopener">Buka</a>{% endif %}
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="7">Belum ada tugas. Jalankan TASK SCANNER dari Dashboard.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p id="api-msg"></p>
+{% endblock %}

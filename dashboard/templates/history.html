@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block content %}
+<h2>Riwayat Klaim</h2>
+<table>
+  <thead><tr><th>ID</th><th>Tugas</th><th>Reward</th><th>Transaction ID</th><th>Cara</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for c in klaim %}
+    <tr><td>{{ c.id }}</td><td>{{ c.nama_iklan }}</td><td>{{ c.reward }} {{ c.mata_uang }}</td>
+    <td>{{ c.transaction_id or '—' }}</td><td>{{ c.cara_klaim }}</td><td>{{ c.status }}</td></tr>
+  {% else %}
+    <tr><td colspan="6">Belum ada klaim.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<h2>Riwayat Tugas</h2>
+<table>
+  <thead><tr><th>ID</th><th>Iklan</th><th>Situs</th><th>Reward</th><th>Status</th><th>Ditemukan</th></tr></thead>
+  <tbody>
+  {% for t in tugas %}
+    <tr><td>{{ t.id }}</td><td>{{ t.nama_iklan }}</td><td>{{ t.site_nama }}</td>
+    <td>{{ t.reward }} {{ t.mata_uang }}</td><td>{{ t.status }}</td><td>{{ t.ditemukan_at }}</td></tr>
+  {% else %}
+    <tr><td colspan="6">Belum ada tugas.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+<h2>Notifikasi</h2>
+<ul>
+{% for n in notifikasi %}
+  <li>[{{ n.jenis }}] {{ n.pesan }} <small>({{ n.dibuat_at }})</small></li>
+{% else %}
+  <li>Belum ada notifikasi.</li>
+{% endfor %}
+</ul>
+{% endblock %}
